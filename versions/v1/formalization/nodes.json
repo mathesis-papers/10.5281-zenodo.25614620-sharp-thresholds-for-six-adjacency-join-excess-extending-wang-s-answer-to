@@ -1,0 +1,84 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:six-adjacency-join-excess:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "d4be9587c2488c788d2607621bdd708d84c649f8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d4be9587c2488c788d2607621bdd708d84c649f8/D5/S3/Combinatorics/Graph/Distances/SixAdjacency/ExtremalExcess.lean"
+      },
+      "lineage": "collected:six-adjacency-join-excess:s1",
+      "macros": {
+        "\\ad": "\\operatorname{adim}_6",
+        "\\sd": "\\mathbin{\\triangle}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "six-adjacency-join-excess",
+      "scope": "in_scope",
+      "statement": "For an integer $s\\ge16$, let $E_6(s)$ be the supremum of\n$\\ad(K_1+H)-\\ad(H)$ over finite nonempty simple graphs $H$ with\n$\\ad(H)\\le s$ and $\\ad(K_1+H)<\\infty$. Let $P(s)$ be the maximum number\nof four-element subsets of an $s$-set with no repeated pair.\nThe supremum is attained and\n\\[\n E_6(s)=1+P(s)+\\mathbf 1_{\\{s=18\\}},\n \\qquad \\lim_{s\\to\\infty}\\frac{E_6(s)}{s^2}=\\frac1{12},\n\\]\nwhere the indicator is one at $18$ and zero elsewhere.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp thresholds for six-adjacency join excess. Extending Wang’s answer to the leading-constant question of Khan, Hayat and Haidar",
+      "toolchain": null,
+      "version": 1,
+      "work": "six-adjacency-join-excess"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:six-adjacency-join-excess:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "d4be9587c2488c788d2607621bdd708d84c649f8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d4be9587c2488c788d2607621bdd708d84c649f8/D5/S3/Combinatorics/Graph/Distances/SixAdjacency/ExtremalExcess.lean"
+      },
+      "lineage": "collected:six-adjacency-join-excess:s2",
+      "macros": {
+        "\\ad": "\\operatorname{adim}_6",
+        "\\sd": "\\mathbin{\\triangle}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "six-adjacency-join-excess",
+      "scope": "in_scope",
+      "statement": "For an integer $s\\ge22$, suppose a finite nonempty simple graph $H$\nof six-adjacency dimension at most $s$ attains the largest finite\nincrease on adjoining a universal vertex. Every six-adjacency basis $S$\nof $H$ has size $s$. The vertices outside $S$ with exactly four\nnon-neighbours in $S$ form a clique, and their sets of non-neighbours\nin $S$ form a maximum packing of four-sets with no repeated pair.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp thresholds for six-adjacency join excess. Extending Wang’s answer to the leading-constant question of Khan, Hayat and Haidar",
+      "toolchain": null,
+      "version": 1,
+      "work": "six-adjacency-join-excess"
+    }
+  ]
+}

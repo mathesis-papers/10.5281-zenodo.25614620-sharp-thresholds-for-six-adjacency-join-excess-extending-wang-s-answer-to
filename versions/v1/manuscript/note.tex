@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sharp thresholds for six-adjacency join excess. Extending Wang's answer to the leading-constant question of Khan, Hayat and Haidar},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Extremal graph theory; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ad}{\operatorname{adim}_6}
+\newcommand{\sd}{\mathbin{\triangle}}
+\title{Sharp thresholds for six-adjacency join excess\\[4pt]
+\large Extending Wang's answer to the leading-constant question\\
+of Khan, Hayat and Haidar}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend Wang's answer (aiXiv:2612.08527v1, 22 December 2026,
+Theorems 1 and 3) to the open question of Khan, Hayat and Haidar
+(arXiv:2612.29991v1, \S9, p.~30) on the leading constant of the join
+excess, which is $1/12$ for six-adjacency dimension.
+Among graphs of six-adjacency dimension at most $s$, the largest finite
+increase on adding a universal vertex is one plus the maximum number of
+edge-disjoint four-cliques on $s$ points for every integer $s\ge19$.
+At $s=18$ the increase reaches 24, one more than this rule predicts.
+Wang's eventual numerical formula holds from $20$ onwards and gives $28$ instead of $26$ at $19$.
+We prove both thresholds by counting uncovered points and constructing
+circulant graphs on the basis vertices.
+\end{abstract}
+
+\section{The question and the two thresholds}
+
+Under \textquotedblleft Open questions\textquotedblright, Khan, Hayat and Haidar
+\cite[\S9, p.~30]{KHH} write that \textquotedblleft the leading constant of $E_k(s)$ is
+unknown\textquotedblright. For $k$ required distinctions per pair,
+$E_k(s)$ measures the largest finite increase in $k$-adjacency dimension
+on adding a universal vertex at base dimension at most $s$ \cite[p.~24]{KHH}.
+For $k=6$ we determine the last exception to the packing formula that
+gives this constant. It occurs when two points left out of the packing
+can force three more vertices into a generator.
+
+We use the terminology of Estrada-Moreno, Ram\'irez-Cruz and
+Rodr\'iguez-Vel\'azquez \cite[pp.~3--4]{EM} and the conventions of
+\cite[\S2, pp.~4--5]{KHH}. Graphs are finite, simple and nonempty,
+possibly disconnected. The adjacency distance is zero on the diagonal,
+one on edges and two otherwise. A vertex distinguishes a pair if its
+adjacency distances to the two vertices differ. A six-adjacency generator
+is a set containing at least six distinguishers of every distinct pair.
+Its minimum size is the six-adjacency dimension $\ad$, taken as $\infty$
+if no generator exists. A minimum generator is a basis.
+
+Write $K_1+H$ for the join obtained by adding a universal vertex $z$.
+Khan, Hayat and Haidar \cite[Theorem~7.3, pp.~24--26]{KHH} used
+packings and polynomial codes to show quadratic growth for $k=6$.
+Wang \cite[Theorems~1 and~3, pp.~1, 4--5]{W} gave a general formula for
+the coefficient and an eventual exact value for $k=6$. We also describe what equality forces in every basis for $s\ge22$.
+
+\begin{theorem}\label{thm:main}
+For an integer $s\ge16$, let $E_6(s)$ be the supremum of
+$\ad(K_1+H)-\ad(H)$ over finite nonempty simple graphs $H$ with
+$\ad(H)\le s$ and $\ad(K_1+H)<\infty$. Let $P(s)$ be the maximum number
+of four-element subsets of an $s$-set with no repeated pair.
+The supremum is attained and
+\[
+ E_6(s)=1+P(s)+\mathbf 1_{\{s=18\}},
+ \qquad \lim_{s\to\infty}\frac{E_6(s)}{s^2}=\frac1{12},
+\]
+where the indicator is one at $18$ and zero elsewhere.
+\end{theorem}
+
+\newpage
+\section{Counting the additional distinguishers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a graph $H$ as in the theorem and a basis $S$ of $H$. For a vertex
+$x$ of $H$ put $A_x=S\setminus N_H(x)$, where $N_H(x)$ is its open
+neighbourhood. Thus $x\in A_x$ if $x\in S$. For distinct $x,y$ in $H$,
+the distinguishers in $S$ are
+\begin{equation}\label{diff}
+ (A_x\sd A_y)\cup(\{x,y\}\cap S)\ \subseteq\ A_x\cup A_y,
+\end{equation}
+where $\sd$ denotes symmetric difference. Indeed, away from the endpoints
+only adjacency matters, and both endpoints distinguish the pair.
+By \cite[eq.~(6), p.~21]{KHH}, adding $z$ preserves old distinctions,
+and the distinguishers of $z,x$ are $z$ and $V(H)\setminus N_H(x)$.
+The latter set contains at least five vertices by feasibility.
+
+Following \cite[proof of Theorem~7.3(a), p.~25]{KHH}, take as blocks
+the sets $A_y$ of size four with $y\notin S$. Two such vertices give
+sets with symmetric difference of size at least six, so their blocks meet in
+at most one point. Enlarge the ground set $S$ to $s$ points for counting.
+Let $b$ be the number of blocks and $r$ the number of points they miss,
+including the added points. Thus $b\le P(s-r)$, with $P(t)=0$ for $t<4$.
+
+\medskip\noindent\textit{Using the uncovered points.}
+Start the join generator with $S$, $z$ and the $b$ block vertices.
+Each block vertex is its own fifth non-neighbour. A point $u\in S$ with
+$|A_u|=4$ gains a fifth non-neighbour from any selected outside vertex
+whose set contains $u$. Call such a point pending until it gains one.
+Only uncovered points can be pending. Vertices with $|A_x|\ge5$ need
+nothing more.
+
+For each $x$ with $|A_x|\le3$ we can select $5-|A_x|$ non-neighbours
+outside $S$, including $x$ itself if outside, counting any already
+selected. Two such small sets must be disjoint triples by \eqref{diff}.
+Against a block $B=A_y$, the same identity gives
+\begin{equation}\label{compare}
+ 6\le |A_x|+4-2|A_x\cap B|+\mathbf 1_{\{x\in B\}},
+\end{equation}
+since only the endpoint $x$ can contribute beyond the symmetric difference,
+and then $x\in B$. Thus a triple can meet blocks only at $x$ itself.
+
+For a triple $A_x$ with $x\notin S$, selecting $x$ settles every pending point of
+$A_x$. For a triple with $x\in S$, each $u\in A_x\setminus\{x\}$ has
+$x,u\in A_x\cap A_u$. If $|A_u|=4$, their union has size at most five,
+contrary to \eqref{diff}. Thus each triple has two distinct uncovered
+points that require no separate addition. Charge its two additions to
+these points. Disjointness prevents double counting.
+
+If $|A_x|=2$, then $A_x$ is the only small set. It misses all blocks by
+\eqref{compare}. Neither of its points $u$ can have $|A_u|=4$, since
+then $|A_x\cup A_u|\le5$. Its three additions therefore cost one more
+than its two points. By \eqref{diff}, a set of size at most one precludes all four-sets
+and all other small sets, so $r=s$ and five additions suffice. Finally
+add one non-neighbour for each still pending point. We have proved
+\begin{equation}\label{bound}
+ \ad(K_1+H)-\ad(H)\le 1+b+r+\mathbf 1_{\{r\ge2\}}.
+\end{equation}
+The term $r$ counts points missed by all blocks. Wang's estimate
+\cite[\S2, p.~2]{W} uses uncovered pairs for $k=6$.
+
+\medskip\noindent\textit{Wang's formula.}
+For comparison, in Wang's Theorem~3 \cite[pp.~4--5]{W} put
+$k=6$, so $r=4$ in Wang's notation, $p=3$, $a=6$ and $g=0$.
+With $q=\lfloor(s-1)/3\rfloor$, the sum of residues is
+$D_0=s(s-1-3q)$. Wang's expression becomes $1+(sq-h)/4$,
+where $h$ is the least residue of $sq$ modulo four, increased by four
+if $D_0=0$ and the residue is positive. Since $D_0=0$ means $s\equiv1$
+modulo three, the increase occurs precisely at $s\equiv7,10$ modulo
+twelve. Thus Wang's expression is one plus the right side of
+\eqref{pack} below, evaluated at $t=s$.
+
+\newpage
+\noindent\textit{Comparing packing numbers.}
+Brouwer's packing theorem \cite[\S0, p.~1, Theorem (i)--(iii)]{B}
+gives, for $t\ge20$,
+\begin{equation}\label{pack}
+ P(t)=\left\lfloor\frac{t}{4}\left\lfloor\frac{t-1}{3}\right\rfloor\right\rfloor
+ -\mathbf 1_{\{t\bmod 12\,\in\,\{7,10\}\}}.
+\end{equation}
+The small values below use the same theorem. The range $t\ge20$
+already appears in \cite[\S1, p.~1, Theorem (i)]{B76}. Brouwer proved the case
+$t=17$ in \cite[\S0, p.~1]{B17} in terms of binary vectors of weight
+four at mutual distance at least six, equivalently the incidence vectors
+of the blocks. For $t=18,19$, Brouwer credits Lin and Phinney, and
+Phinney and Stinson, respectively \cite[p.~1]{B}.
+\[
+\begin{array}{c|rrrrrrr}
+ t&16&17&18&19&20&21&22\\ \hline
+ P(t)&20&20&22&25&30&31&37\\
+ P(t)-t&4&3&4&6&10&10&15
+\end{array}
+\]
+For $4\le t\le15$, each point belongs to at most four blocks since each
+occurrence uses three different partners, so $P(t)\le t$.
+For $t\ge22$, $P(t)-P(t-1)\ge2$. Indeed, with
+$q=\lfloor(t-1)/3\rfloor$, an unchanged inner floor gives a gain of at least
+$\lfloor q/4\rfloor$, and no new subtraction occurs since $7,10$ are
+both $1$ modulo three. In this case $q\ge8$ except at $t=23,24$, where the
+gains are three and two. When the inner floor increases, the gain is
+at least $\lfloor(q+t-1)/4\rfloor-1$.
+
+Put $t=s-r$, returning to our count $r$ of uncovered points. Subtracting $1+s$ from \eqref{bound} leaves at most
+$P(t)-t+\mathbf 1_{\{t\le s-2\}}$. The table and the increments show
+that this is at most $P(s)-s$ for $s=16$ and $s\ge19$, strictly so if
+$s\ge22$ and $t<s$. At $s=18$ it is at most five, giving excess at most
+24. At $s=17$ the only potential violation has $t=16$ and $b=20$.
+Those blocks use all $120$ pairs of the covered points. An uncovered
+$u\in S$ with $|A_u|=4$ would have three covered points in $A_u$.
+Two share a block $B$, giving at most $8-4=4$ distinguishers against
+its vertex by \eqref{diff}, since $u\notin B$. Thus none is pending.
+No small set can occur with $r=1$, so the excess is at most 21.
+
+\medskip\noindent\textit{A uniform construction.}
+For $s=16$ or $s\ge19$, every maximum packing covers all points since
+$P(s)>P(s-1)$. Take one on $S=\mathbb Z/s\mathbb Z$. In the clique
+construction of \cite[proof of Theorem~7.2, p.~23]{KHH}, use the following
+edges on $S$ in place of the grid. Give each $u$ the neighbours
+$u+T$ in $S$, where $T=\{\pm1,\pm3,\pm4\}$. Add a clique with one
+vertex $x_B$ per block, adjacent in $S$ to exactly $S\setminus B$.
+
+The positive differences $1,\ldots,8$ of elements of $T$ have multiplicities
+$2,3,2,2,2,1,2,1$, respectively. The negative differences have the same
+counts. For $s\ge16$ only $8$ and $-8$ can coincide modulo $s$, with
+combined count two. Hence distinct translates meet in at most three
+points, as a common point $u+a=v+b$ gives $a-b=v-u$ with $a,b\in T$. Thus two base vertices have at least $12-2\cdot3=6$ distinguishers
+in $S$. A base vertex and a block vertex have at least $(s-6)-4\ge6$
+by the sizes of their non-neighbour sets. Two block vertices have at least
+six by packing. Thus $S$ generates $H$.
+
+This explicit graph on $S$ replaces the random graph in Wang's
+realization \cite[Lemma~2, pp.~3--4]{W}.
+The pair $z,u$ for $u\in S$ has at least $1+s-6$ distinguishers.
+For each $B$ the pair $z,x_B$ has exactly six, namely
+$\{z,x_B\}\cup B$. These sets force the entire join, which is itself
+a generator. Thus $\ad(K_1+H)=1+s+P(s)$ and $\ad(H)\le s$.
+This gives the required lower bound, including at $17$ by reusing the
+graph for $16$.
+
+\newpage
+\noindent\textit{The last exception.}
+For $s=18$ keep the same circulant and use 20 blocks on the first
+16 points. Add three more vertices $x,y_0,y_1$. Among all vertices
+outside $S$ take every edge except $xy_0,xy_1$. Set
+\[
+ A_x=\{16,17\},\qquad
+ N_H(y_i)\cap S=\{2i,2i+1,2i+9,2i+10\}\quad(i=0,1).
+\]
+The two neighbourhoods in $S$ are disjoint, giving eight distinctions. Each meets every
+$u+T$ in at most two points since $T$ has distinct residues modulo nine
+and each neighbourhood uses two residues. Thus each $y_i$ has at least
+$4+6-4=6$ distinctions from each base vertex. Against block vertices
+the sets $A_{y_i}$ have size 14 versus four. The set $A_x$ misses
+every block and differs in size by at least ten from each base or
+$y_i$ set. Hence $S$ generates $H$. In the join, the tight block pairs
+still force the first 16 points and all block vertices. The distinguishers
+of $z,x$ are exactly $z,x,16,17,y_0,y_1$. These force all remaining
+vertices, and each $y_i$ has 14 non-neighbours in $S$. The join therefore
+has dimension $1+18+20+3=42$, giving excess at least 24.
+Consequently $19$ is the least threshold for $1+P(s)$.
+Wang's numerical expression agrees from $20$ onwards but gives $28$
+at $19$, where the excess is $26$. Finally \eqref{pack} gives $P(s)=s^2/12+O(s)$, proving the limit.
+\end{proof}
+
+\begin{corollary}\label{core}
+For an integer $s\ge22$, suppose a finite nonempty simple graph $H$
+of six-adjacency dimension at most $s$ attains the largest finite
+increase on adjoining a universal vertex. Every six-adjacency basis $S$
+of $H$ has size $s$. The vertices outside $S$ with exactly four
+non-neighbours in $S$ form a clique, and their sets of non-neighbours
+in $S$ form a maximum packing of four-sets with no repeated pair.
+\end{corollary}
+\begin{proof}
+Strictness for $t<s$ forces $r=0$, hence $|S|=s$ and $b=P(s)$.
+Each point is in at least two blocks, since otherwise deleting it loses
+at most one block, contradicting $P(s)-P(s-1)\ge2$. If two block
+vertices were nonadjacent, omit one from the generator consisting of
+$S,z$ and all block vertices. The retained vertex supplies the omitted one with a fifth non-neighbour.
+Every basis point still belongs to a retained block, and \eqref{compare}
+excludes small sets. This saves one vertex, contradicting equality.
+\end{proof}
+
+\paragraph{Formalization.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/d4be9587c2488c788d2607621bdd708d84c649f8/D5/S3/Combinatorics/Graph/Distances/SixAdjacency/ExtremalExcess.lean}{\texttt{tendsto\_E6\_div\_sq}}
+proves the limit in Theorem~\ref{thm:main} by recursive packings.
+The finite formula, constructions and Corollary~\ref{core} have written proofs.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{B17}
+A.~E. Brouwer, \emph{$A(17,6,4)=20$ or the nonexistence of the scarce
+design $\mathrm{SD}(4,1;17,21)$},
+\href{https://ir.cwi.nl/pub/6883/6883D.pdf}{Mathematisch Centrum, ZW 62/75} (1975).
+
+\bibitem{B76}
+A.~E. Brouwer, \emph{Optimal packings of $K_4$'s into a $K_n$ -- The case
+$n\equiv 5\pmod{6}$},
+\href{https://ir.cwi.nl/pub/6863/6863D.pdf}{Mathematisch Centrum, ZW 82/76} (1976).
+
+\bibitem{B}
+A.~E. Brouwer, \emph{Optimal packings of $K_4$'s into a $K_n$},
+\href{https://ir.cwi.nl/pub/6853/6853D.pdf}{Mathematisch Centrum, ZW 92/77}
+(1977). Published in \emph{J. Combin. Theory Ser. A} \textbf{26} (1979),
+278--297. \href{https://doi.org/10.1016/0097-3165(79)90105-5}{doi:10.1016/0097-3165(79)90105-5}.
+
+\bibitem{EM}
+A.~Estrada-Moreno, Y.~Ram\'irez-Cruz and J.~A. Rodr\'iguez-Vel\'azquez,
+\emph{On the adjacency dimension of graphs},
+\href{https://arxiv.org/abs/1501.04647v2}{arXiv:1501.04647v2} (2015).
+\emph{Appl. Anal. Discrete Math.} \textbf{10} (2016), 102--127.
+\href{https://doi.org/10.2298/AADM151109022E}{doi:10.2298/AADM151109022E}.
+
+\bibitem{KHH}
+Murad ul Islam Khan, Sakander Hayat and Ghulam Haidar,
+\emph{The $k$-metric dimension of joins and lexicographic products of graphs},
+\href{https://arxiv.org/abs/2612.29991v1}{arXiv:2612.29991v1} (2026).
+
+\bibitem{W}
+Mingxuan Wang, \emph{Extremal excess in $k$-adjacency dimension after adjoining
+a universal vertex}, \href{https://aixiv.online/pdf/2612.08527v1}{aiXiv:2612.08527v1} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
